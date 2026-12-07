@@ -27,7 +27,7 @@ jobs:
       contents: write
       pull-requests: write
       id-token: write
-    uses: devantler-tech/.github/.github/workflows/template-sync.yaml@8a1a1f7d390a6515c222371d33c68a846d54e8d4 # v26.0.0
+    uses: devantler-tech/.github/.github/workflows/template-sync.yaml@8c19afb14188c91fcf089b4ed04c2b033d7a66f8 # v26.9.0
     with:
       source-repo-path: devantler-tech/application-template
       use-app-token: true
