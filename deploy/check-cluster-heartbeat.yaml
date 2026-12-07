@@ -1,0 +1,37 @@
+# The platform's dead-man's switch. The production cluster pings this check
+# every five minutes, from the cluster-heartbeat CronJob, and Healthchecks
+# notifies when the pings stop: the one failure in-cluster alerting cannot
+# report about itself.
+#
+# The check is created, never adopted. Its UUID is also its ping URL, which
+# lets anyone report the cluster as alive, so it must never be in Git: the
+# provider keeps the UUID on the cluster object and writes the ping URL to the
+# Secret cluster-heartbeat-ping (key pingURL) beside it, for the CronJob to
+# read. Deleting this resource deletes the check and its ping history.
+apiVersion: healthchecks.m.crossplane.io/v1alpha1
+kind: Check
+metadata:
+  name: cluster-heartbeat
+spec:
+  providerConfigRef:
+    kind: ProviderConfig
+    name: healthchecks
+  writeConnectionSecretToRef:
+    name: cluster-heartbeat-ping
+  forProvider:
+    name: Platform cluster heartbeat
+    slug: cluster-heartbeat
+    tags:
+      - platform
+      - prod
+    description: >-
+      The production cluster pings this every five minutes. Down means the
+      cluster as a whole stopped: a node, the scheduler, the network or DNS.
+    # A ping every five minutes, reported down ten minutes after one is due.
+    timeout: 300
+    grace: 600
+    # The GitHub Issues integration: a check that goes down opens an issue in
+    # devantler-tech/platform. Healthchecks names that integration after its
+    # repository, and integrations can be created only in its web UI.
+    channels:
+      - devantler-tech/platform

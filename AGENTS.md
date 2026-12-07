@@ -1,67 +1,48 @@
 # AGENTS.md
 
-<!-- template:begin -->
-For contributions to this public upstream template, read [CONTRIBUTING.md](CONTRIBUTING.md).
-The application sections below are scaffolding: `scripts/scaffold.sh` fills in the stack
-and tenancy parts and removes this note.
-<!-- template:end -->
-
 > This file is **yours**: keep it in `.templatesyncignore` so template-sync never
 > overwrites it, replace the remaining placeholders with your app's details, and keep the
 > `## Maintenance` section (it is the shared devantler-tech convention).
 
 ## Project overview
 
-<One paragraph: what this application is and who it serves.>
-<!-- tenancy:begin -->
+Declarative configuration of the portfolio's Healthchecks.io checks: the external
+dead-man's switches that report when something stops pinging, such as the production
+cluster as a whole. Each check is a Crossplane `Check` that
+[provider-healthchecks](https://github.com/devantler-tech/provider-healthchecks) reconciles.
 It deploys to the devantler-tech platform Kubernetes cluster as an OCI-packaged
 Kustomize app (a platform **tenant**).
-<!-- tenancy:end -->
 
 ## Stack
 
-<!-- stack:begin -->
-- <language / framework>
-- <datastore, if any — e.g. CloudNativePG PostgreSQL>
-- <test tooling>
+- Kubernetes manifests rendered with Kustomize, such as Crossplane managed resources
+- [provider-healthchecks](https://github.com/devantler-tech/provider-healthchecks), at the release the
+  platform pins in `k8s/providers/hetzner/infrastructure/crossplane/provider-healthchecks.yaml`
 
 ## Validation
 
-<Mirror CI (`.github/workflows/ci.yaml`) — the lint/test/build commands your stack runs.>
-<!-- stack:end -->
+Mirror CI (`.github/workflows/ci.yaml`): `kubectl kustomize deploy/`, then
+`scripts/validate-crossplane-schemas.sh` and its self-test
+`scripts/test-validate-crossplane-schemas.sh`, which check every field against the provider
+release the platform runs (see README.md for the local command).
 
-<!-- tenancy:begin -->
-<!-- image:begin -->
-Keep CI's delivery-input gate: build the tenant image and render `deploy/` before merge,
-then include every job in `ci-required-checks`.
-<!-- image:end -->
-<!-- manifests:begin -->
-Keep CI's delivery-input gate: render `deploy/` before merge, then include every job in
-`ci-required-checks`. Replace the placeholder `stack` job with a check that validates every
-resource against the schema of the Crossplane provider or controller that reconciles it.
-<!-- manifests:end -->
-<!-- tenancy:end -->
+Keep CI's delivery-input gate: render `deploy/` before merge, and include every job in
+`ci-required-checks`.
+
+A check's UUID is its ping URL: anyone holding it can report the check as alive. Never
+adopt a check by its UUID (the `crossplane.io/external-name` annotation) and never write
+a UUID, a ping URL or an API key into this repository or any public artifact. Declare a new
+check instead; the provider writes its ping URL to a Secret on the cluster.
 
 ## Structure
 
 - `.github/workflows/` — `ci.yaml` (PR gate) and `release.yaml` (semantic-release on
   `main`).
-<!-- tenancy:begin -->
-<!-- image:begin -->
-- `deploy/` — Kustomize manifests for the platform cluster (Deployment, Service,
-  HTTPRoute, an optional CNPG Cluster, and — when the app needs secrets — a
-  namespaced `SecretStore` + `ExternalSecret` sourcing them from OpenBao).
-- `.github/workflows/cd.yaml` — publishes the signed image and manifests artifact on
-  `v*` tags.
-<!-- image:end -->
-<!-- manifests:begin -->
 - `deploy/` — the Kustomize manifests the platform applies, such as Crossplane managed
   resources, and nothing else. Credentials come from the platform, never from here.
 - `.github/workflows/cd.yaml` — publishes `deploy/` as the signed manifests artifact on
   `v*` tags. There is no image: CD publishes manifests alone while the repository has no
   `Dockerfile`.
-<!-- manifests:end -->
-<!-- tenancy:end -->
 
 ## Maintenance (autonomous AI engineer)
 
