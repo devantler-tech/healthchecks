@@ -14,6 +14,10 @@ this repository and holds the Healthchecks API key; nothing here is a credential
 | --- | --- | --- |
 | `cluster-heartbeat` | the platform's `cluster-heartbeat` CronJob, every five minutes | the production cluster as a whole stopped |
 
+A check exists in Healthchecks, and its pinger uses it, only once the platform applies a
+release that declares it. Until then the table describes intended monitoring, not current
+monitoring.
+
 A check's UUID is also its ping URL, so it is never in this repository. The provider
 creates each check and writes its ping URL to a Secret on the cluster, which the pinging
 workload reads.
@@ -49,8 +53,11 @@ or a kind no schema covers makes the check fail.
 
 ## Release and delivery
 
-A merged change to `main` is released by semantic-release. The release tag publishes
-`deploy/` as a signed OCI artifact, and the platform applies the newest stable release.
+semantic-release releases a merged change to `main` only when its type releases: `feat`, `fix`,
+`perf`, `build(deps)` or a breaking change. Other types, such as `docs`, `chore` or `ci`, merge
+without a release, so a change to `deploy/` needs a releasing type to reach the platform. The
+release tag publishes `deploy/` as a signed OCI artifact, and the platform applies the newest
+stable release.
 What is not declared here stays outside Git on purpose: the integrations that notify about a
 check, which Healthchecks creates only in its web UI, and the API key.
 
