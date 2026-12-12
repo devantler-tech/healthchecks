@@ -17,7 +17,7 @@ Kustomize app (a platform **tenant**).
 
 - Kubernetes manifests rendered with Kustomize, such as Crossplane managed resources
 - [provider-healthchecks](https://github.com/devantler-tech/provider-healthchecks), at the release the
-  platform pins in `k8s/providers/hetzner/infrastructure/crossplane/provider-healthchecks.yaml`
+  platform pins in `k8s/bases/infrastructure/crossplane/provider-healthchecks.yaml`
 
 ## Validation
 
