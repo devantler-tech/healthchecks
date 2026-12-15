@@ -117,7 +117,7 @@ jobs:
       # Every result in `needs` is consumed, so a job listed there can never be left out.
       - name: 📊 Require all CI checks to pass
         id: ci-checks
-        uses: devantler-tech/.github/actions/aggregate-job-checks@3584c9fc7bcc8e16ee9127a336a25789e53c1f3e # v26.12.11
+        uses: devantler-tech/.github/actions/aggregate-job-checks@522cfa68494b1276acaf866f38f285ca1ead4e02 # v26.12.16
         with:
           check-workflow-startup: "true"
           job-results: ${{ join(needs.*.result, ' ') }}
