@@ -46,7 +46,7 @@ jobs:
 
       - name: Read the MegaLinter verdict
         id: report
-        uses: devantler-tech/.github/.github/actions/read-megalinter-verdict@3584c9fc7bcc8e16ee9127a336a25789e53c1f3e # v26.12.11
+        uses: devantler-tech/.github/.github/actions/read-megalinter-verdict@522cfa68494b1276acaf866f38f285ca1ead4e02 # v26.12.16
 
       - name: Require a complete report with zero findings
         if: steps.report.outputs.clean != 'true'
