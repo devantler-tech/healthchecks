@@ -13,6 +13,7 @@ this repository and holds the Healthchecks API key; nothing here is a credential
 | Check | Pinged by | Down means |
 | --- | --- | --- |
 | `cluster-heartbeat` | the platform's `cluster-heartbeat` CronJob, every five minutes | the production cluster as a whole stopped |
+| `alert-publisher` | the platform's `alert-publisher-heartbeat` CronJob, every five minutes while the alert publisher keeps succeeding | platform alerts no longer reach GitHub issues |
 
 A check exists in Healthchecks, and its pinger uses it, only once the platform applies a
 release that declares it. Until then the table describes intended monitoring, not current
