@@ -1,0 +1,43 @@
+# The dead-man's switch for the platform's alert publisher, which turns every
+# in-cluster alert into a GitHub issue. A broken publisher would silence every
+# other alert, and it cannot report its own failure, so this check watches it
+# from outside the cluster.
+#
+# The platform's alert-publisher-heartbeat CronJob pings this check every five
+# minutes, but only while the publisher's last successful run is recent. When
+# the publisher stops succeeding the pings stop, and Healthchecks opens an
+# issue.
+#
+# As with cluster-heartbeat, the check is created, never adopted, and its UUID
+# is also its ping URL, so it must never be in Git. The provider writes the ping
+# URL to the Secret alert-publisher-heartbeat-ping (key pingURL) for the CronJob
+# to read. Deleting this resource deletes the check and its ping history.
+apiVersion: healthchecks.m.crossplane.io/v1alpha1
+kind: Check
+metadata:
+  name: alert-publisher
+spec:
+  providerConfigRef:
+    kind: ProviderConfig
+    name: healthchecks
+  writeConnectionSecretToRef:
+    name: alert-publisher-heartbeat-ping
+  forProvider:
+    name: Platform alert publisher
+    slug: alert-publisher
+    tags:
+      - platform
+      - prod
+    description: >-
+      Pinged every five minutes while the platform's alert publisher keeps
+      succeeding. Down means platform alerts are no longer reaching GitHub
+      issues.
+    # A ping every five minutes, reported down fifteen minutes after one is
+    # due. The pinger stops once the publisher's last success is 25 minutes
+    # old, so this alerts about 45 minutes after the publisher last succeeded.
+    timeout: 300
+    grace: 900
+    # The GitHub Issues integration that opens an issue in
+    # devantler-tech/platform, the same one cluster-heartbeat uses.
+    channels:
+      - devantler-tech/platform
