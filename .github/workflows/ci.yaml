@@ -13,7 +13,7 @@ jobs:
   # Platform runs, and fails on a kind no schema covers.
   validate:
     name: Validate (Crossplane manifests)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
     permissions:
       contents: read
@@ -24,7 +24,7 @@ jobs:
       # version is not pinned here: the validator reads it from the Platform's Provider
       # manifest.
       CROSSPLANE_CLI_VERSION: v2.5.0
-      CROSSPLANE_CLI_SHA256: 065dd6b40c9ea5fc71e49900d5c924cc0bec7f58375922ddbde6b402f292347e
+      CROSSPLANE_CLI_SHA256: 2ae3bfe43206e47454c2634dace1427bd35794f616619e8f34ce23ce5b811dfd
       CROSSPLANE_IMAGE: xpkg.crossplane.io/crossplane/crossplane:v2.4.3
     steps:
       - name: 🔒 Harden runner
@@ -38,7 +38,7 @@ jobs:
       - name: Install the Crossplane CLI
         run: |
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/crossplane" \
-            "https://cli.crossplane.io/stable/${CROSSPLANE_CLI_VERSION}/bin/linux_amd64/crossplane"
+            "https://cli.crossplane.io/stable/${CROSSPLANE_CLI_VERSION}/bin/linux_arm64/crossplane"
           echo "${CROSSPLANE_CLI_SHA256}  $RUNNER_TEMP/crossplane" | sha256sum --check --strict
           chmod +x "$RUNNER_TEMP/crossplane"
           "$RUNNER_TEMP/crossplane" version --client
@@ -66,7 +66,7 @@ jobs:
 
   workflow-queues:
     name: Workflow queues
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     permissions:
       contents: read
     steps:
@@ -85,7 +85,7 @@ jobs:
   # Validates the one tenant-owned artifact that CD publishes: deploy/.
   delivery-inputs:
     name: Delivery inputs
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     permissions:
       contents: read # checkout only; tenant code runs without secrets or write authority
     steps:
