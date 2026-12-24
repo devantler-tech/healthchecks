@@ -40,13 +40,14 @@ anything or contact Healthchecks.
 CI also checks every field against the provider's own schema with
 [`crossplane resource validate`](https://docs.crossplane.io/latest/cli/command-reference/), for
 the provider release the platform pins. To run that check locally, you need the Crossplane
-CLI, network access, `curl` and `yq` (v4); `CROSSPLANE_IMAGE` is the Crossplane version CI
-pins in [`ci.yaml`](.github/workflows/ci.yaml):
+CLI and network access:
 
 ```sh
-kubectl kustomize deploy > "${TMPDIR:-/tmp}/healthchecks-manifests.yaml"
-CROSSPLANE_IMAGE=xpkg.crossplane.io/crossplane/crossplane:v2.4.3 \
-  bash scripts/validate-crossplane-schemas.sh "$(command -v crossplane)" "${TMPDIR:-/tmp}/healthchecks-manifests.yaml"
+work="$(mktemp -d)"
+kubectl kustomize deploy > "$work/manifests.yaml"
+curl -fsSL -o "$work/provider.yaml" https://raw.githubusercontent.com/devantler-tech/platform/main/k8s/bases/infrastructure/crossplane/provider-healthchecks.yaml
+crossplane resource validate "$work/provider.yaml" "$work/manifests.yaml" \
+  --error-on-missing-schemas --crossplane-image xpkg.crossplane.io/crossplane/crossplane:v2.4.3
 ```
 
 Expect `0 failure cases`. A misspelled field, a wrong value type, a missing required field
