@@ -35,8 +35,8 @@ cd healthchecks
 kubectl kustomize deploy
 ```
 
-Success is a zero exit status and one rendered `Check`. The render does not apply
-anything or contact Healthchecks.
+Success is a zero exit status and one rendered `Check` for each `check-*.yaml`. The
+render does not apply anything or contact Healthchecks.
 
 CI also checks every field against the provider's own schema with
 [`crossplane resource validate`](https://docs.crossplane.io/latest/cli/command-reference/), for

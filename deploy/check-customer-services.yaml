@@ -30,9 +30,10 @@ spec:
       Pinged every five minutes while the website, the portal, the customers'
       sign-in page and the accounts service all answer. Down means customers
       cannot use at least one of them, or the job that asks has stopped.
-    # A ping every five minutes, reported down five minutes after one is due.
+    # A ping every five minutes. The grace leaves room for one missed ping, so a
+    # short blip opens no issue.
     timeout: 300
-    grace: 300
+    grace: 480
     # The GitHub Issues integration that opens an issue in
     # devantler-tech/platform, the same one cluster-heartbeat uses.
     channels:
