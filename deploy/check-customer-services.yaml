@@ -1,0 +1,39 @@
+# The outside check on what customers use: the website, the portal, the
+# customers' sign-in page and the accounts service.
+#
+# The platform's customer-services-heartbeat CronJob loads their public
+# addresses every five minutes and pings this check only when all of them
+# answer. When one stops answering, or the job itself stops, the pings stop and
+# Healthchecks opens an issue.
+#
+# As with cluster-heartbeat, the check is created, never adopted, and its UUID
+# is also its ping URL, so it must never be in Git. The provider writes the ping
+# URL to the Secret customer-services-heartbeat-ping (key pingURL) for the
+# CronJob to read. Deleting this resource deletes the check and its ping history.
+apiVersion: healthchecks.m.crossplane.io/v1alpha1
+kind: Check
+metadata:
+  name: customer-services
+spec:
+  providerConfigRef:
+    kind: ProviderConfig
+    name: healthchecks
+  writeConnectionSecretToRef:
+    name: customer-services-heartbeat-ping
+  forProvider:
+    name: Customer services
+    slug: customer-services
+    tags:
+      - platform
+      - prod
+    description: >-
+      Pinged every five minutes while the website, the portal, the customers'
+      sign-in page and the accounts service all answer. Down means customers
+      cannot use at least one of them, or the job that asks has stopped.
+    # A ping every five minutes, reported down five minutes after one is due.
+    timeout: 300
+    grace: 300
+    # The GitHub Issues integration that opens an issue in
+    # devantler-tech/platform, the same one cluster-heartbeat uses.
+    channels:
+      - devantler-tech/platform

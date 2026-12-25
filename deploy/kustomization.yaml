@@ -9,3 +9,4 @@ kind: Kustomization
 resources:
   - check-cluster-heartbeat.yaml
   - check-alert-publisher.yaml
+  - check-customer-services.yaml
