@@ -14,6 +14,7 @@ this repository and holds the Healthchecks API key; nothing here is a credential
 | --- | --- | --- |
 | `cluster-heartbeat` | the platform's `cluster-heartbeat` CronJob, every five minutes | the production cluster as a whole stopped |
 | `alert-publisher` | the platform's `alert-publisher-heartbeat` CronJob, every five minutes while the alert publisher keeps succeeding | platform alerts no longer reach GitHub issues |
+| `customer-services` | the platform's `customer-services-heartbeat` CronJob, every five minutes while the website, the portal, the sign-in page and the accounts service all answer | customers cannot use at least one of them, or the job stopped |
 
 A check exists in Healthchecks, and its pinger uses it, only once the platform applies a
 release that declares it. Until then the table describes intended monitoring, not current
@@ -34,8 +35,8 @@ cd healthchecks
 kubectl kustomize deploy
 ```
 
-Success is a zero exit status and one rendered `Check`. The render does not apply
-anything or contact Healthchecks.
+Success is a zero exit status and one rendered `Check` for each `check-*.yaml`. The
+render does not apply anything or contact Healthchecks.
 
 CI also checks every field against the provider's own schema with
 [`crossplane resource validate`](https://docs.crossplane.io/latest/cli/command-reference/), for
