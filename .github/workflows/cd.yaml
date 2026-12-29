@@ -24,10 +24,10 @@ jobs:
       id-token: write
     steps:
       - name: 📥 Prepare read-only workspace
-        uses: devantler-tech/.github/actions/prepare-read-only-workspace@1a3a5d311e8aabc2a0c1e19d5989f6d019a06e9c # v28.5.6
+        uses: devantler-tech/.github/actions/prepare-read-only-workspace@462a1b69850fccacbcd01214b77d6ddeef8d280c # v28.13.0
       - name: 📦 Publish signed application
         id: publish
-        uses: devantler-tech/.github/actions/publish-app@1a3a5d311e8aabc2a0c1e19d5989f6d019a06e9c # v28.5.6
+        uses: devantler-tech/.github/actions/publish-app@462a1b69850fccacbcd01214b77d6ddeef8d280c # v28.13.0
         # A tenant with a Dockerfile builds its image and pins it into its workload. A
         # tenant without one, such as a set of Crossplane managed resources, publishes
         # deploy/ alone.
