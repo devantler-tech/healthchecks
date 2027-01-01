@@ -12,7 +12,7 @@ this repository and holds the Healthchecks API key; nothing here is a credential
 
 | Check | Pinged by | Down means |
 | --- | --- | --- |
-| `cluster-heartbeat` | the platform's `cluster-heartbeat` CronJob, every five minutes | the production cluster as a whole stopped |
+| `cluster-heartbeat` | the platform's `cluster-heartbeat` CronJob, every minute | the production cluster as a whole stopped |
 | `alert-publisher` | the platform's `alert-publisher-heartbeat` CronJob, every five minutes while the alert publisher keeps succeeding | platform alerts no longer reach GitHub issues |
 | `customer-services` | the platform's `customer-services-heartbeat` CronJob, every five minutes while the website, the portal, the sign-in page and the accounts service all answer | customers cannot use at least one of them, or the job stopped |
 
